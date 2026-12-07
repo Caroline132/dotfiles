@@ -247,6 +247,7 @@ source <(kustomize completion zsh)
 source <(velero completion zsh)
 source <(trivy completion zsh)
 [ -f ~/.zshsecretenv ] && source ~/.zshsecretenv
+[ -f ~/.secrets.zsh ] && source ~/.secrets.zsh
 eval "$(direnv hook zsh)"
 eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"

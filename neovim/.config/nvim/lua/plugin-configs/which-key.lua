@@ -8,6 +8,7 @@ require("which-key").add({
 	{ "<leader>c", group = "[C]ode" },
 	{ "<leader>d", group = "[D]ocument" },
 	{ "<leader>g", group = "[G]it" },
+	{ "<leader>ga", group = "[A]tlas" },
 	{ "<leader>h", group = "Git [H]unk" },
 	{ "<leader>k", group = "[K]ustomize" },
 	{ "<leader>r", group = "[R]ename" },

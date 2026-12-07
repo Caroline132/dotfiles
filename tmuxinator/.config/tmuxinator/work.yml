@@ -16,6 +16,10 @@ windows:
       panes:
         - k8s-platform:
             - cd ~/repos/ADO-projects/AKS/kubernetes-platform/
+  - atlas:
+      root: ~/repos/ADO-projects/AKS/kubernetes-platform
+      panes:
+        - nvim -c "Atlas browse ."
   - wiki:
       layout: even-horizontal
       panes:
