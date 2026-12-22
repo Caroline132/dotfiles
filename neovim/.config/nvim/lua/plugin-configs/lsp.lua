@@ -88,6 +88,7 @@ local servers = {
   "typescript-language-server",
   "vim-language-server",
   "yaml-language-server",
+  "azure-pipelines-language-server",
 }
 
 require("mason-lspconfig").setup({
@@ -197,10 +198,18 @@ vim.lsp.config("terraformls", {
 })
 vim.lsp.config("ts_ls", {})
 vim.lsp.config("vimls", {})
-vim.lsp.config("yamlls", {})
+-- Azure DevOps pipelines are owned by azure_pipelines_ls; keep yamlls (SchemaStore) off them.
+vim.lsp.config("yamlls", {
+	root_dir = function(bufnr, on_dir)
+		if not require("lsp.azure_pipelines").is_pipeline(bufnr) then
+			on_dir(vim.fs.root(bufnr, ".git") or vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)))
+		end
+	end,
+})
 
 -- Enable all configured servers
 vim.lsp.enable("angularls")
+vim.lsp.enable("azure_pipelines_ls")
 vim.lsp.enable("bashls")
 vim.lsp.enable("bicep")
 vim.lsp.enable("clangd")

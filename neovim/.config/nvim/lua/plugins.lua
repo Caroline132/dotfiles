@@ -412,6 +412,11 @@ require("lazy").setup({
 		end,
 	}, -- {
 	{
+		"jmbuhr/otter.nvim",
+		lazy = true, -- loaded on demand by after/ftplugin/yaml.lua
+		opts = {},
+	},
+	{
 		"cuducos/yaml.nvim",
 		opts = {
 			ft = { "yaml", "yaml.helm-values" },
